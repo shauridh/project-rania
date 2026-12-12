@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="id" data-tema="malam" data-font="bawaan">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#06172b" />
+    <meta name="description" content="Undangan ulang tahun Rania Syafazea Rhazes — Minggu, 3 Januari 2027." />
+    <title>Undangan Ulang Tahun Rania Syafazea Rhazes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Bubblegum+Sans&family=Fredoka:wght@400..700&display=swap"
+    />
+    <link rel="stylesheet" href="/aset/undangan.css" />
+  </head>
+  <body>
+    <div class="layar">
+      <!-- Latar dari Tuan Rumah, bila ada; tanpa latar, gradasi es yang tampil. -->
+      <img class="latar" id="latar" alt="" hidden />
+
+      <!-- Sampul: terlihat sebelum tamu menekan "Buka Undangan" -->
+      <div class="sampul" id="sampul">
+        <div class="kepingan" id="kepingan-sampul" aria-hidden="true"></div>
+        <div class="sampul-isi">
+          <p class="label-kecil">Undangan</p>
+          <h1>Ulang Tahun</h1>
+          <p class="nama-utama" data-isi="namaLengkap">Rania Syafazea Rhazes</p>
+          <button class="tombol-buka" id="tombol-buka" type="button">Buka Undangan</button>
+          <p class="usia" data-isi="tanggalPanjang"></p>
+        </div>
+      </div>
+
+      <!-- Isi undangan: muncul setelah sampul dibuka -->
+      <main class="isi" id="isi" hidden>
+        <div class="kepingan" id="kepingan-isi" aria-hidden="true"></div>
+
+        <section class="pembuka">
+          <figure class="bingkai-hero">
+            <img class="foto-hero" id="gambar-hero" alt="" hidden />
+            <div class="ilustrasi-es" id="ilustrasi-hero" aria-hidden="true">
+              <svg viewBox="0 0 120 120" role="presentation" focusable="false">
+                <g fill="none" stroke="#dff1ff" stroke-width="2.6" stroke-linecap="round" opacity="0.92">
+                  <g id="lengan-es">
+                    <line x1="60" y1="60" x2="60" y2="17" />
+                    <line x1="60" y1="39" x2="50" y2="29" />
+                    <line x1="60" y1="39" x2="70" y2="29" />
+                  </g>
+                  <use href="#lengan-es" transform="rotate(60 60 60)" />
+                  <use href="#lengan-es" transform="rotate(120 60 60)" />
+                  <use href="#lengan-es" transform="rotate(180 60 60)" />
+                  <use href="#lengan-es" transform="rotate(240 60 60)" />
+                  <use href="#lengan-es" transform="rotate(300 60 60)" />
+                  <circle cx="60" cy="60" r="6.5" fill="rgba(168,216,240,0.35)" stroke="none" />
+                </g>
+              </svg>
+            </div>
+          </figure>
+          <p class="salam" id="salam" hidden></p>
+          <p class="sapaan" data-isi="sapaan"></p>
+          <h1 class="nama-utama" data-isi="namaLengkap">Rania Syafazea Rhazes</h1>
+          <p class="usia">Yang ke-<span data-isi="usia">5</span></p>
+        </section>
+
+        <section class="kartu" aria-label="Detail acara">
+          <p class="kartu-hari" data-isi="tanggalPanjang"></p>
+          <p class="kartu-jam" data-isi="jam"></p>
+          <p class="kartu-tempat" data-isi="tempatNama"></p>
+          <p class="kartu-alamat" data-isi="tempatAlamat"></p>
+
+          <div class="kartu-aksi">
+            <a class="tombol-utama" id="tautan-peta" href="#" target="_blank" rel="noopener">
+              Buka di Google Maps
+            </a>
+            <button class="tombol-kecil" id="tombol-kalender" type="button">
+              Simpan ke Kalender
+            </button>
+            <a class="tautan-instagram" id="tautan-instagram" href="#" target="_blank" rel="noopener" hidden>
+              Instagram
+            </a>
+          </div>
+        </section>
+
+        <section class="bagian-galeri" aria-label="Galeri foto">
+          <p class="label-kecil">Galeri</p>
+          <div class="galeri" id="galeri" role="group" aria-label="Foto-foto Rania" tabindex="0"></div>
+          <div class="galeri-navigasi" id="galeri-navigasi" hidden>
+            <button class="galeri-tombol" id="galeri-mundur" type="button" aria-label="Foto sebelumnya">‹</button>
+            <span class="galeri-hitung" id="galeri-hitung" aria-live="polite"></span>
+            <button class="galeri-tombol" id="galeri-maju" type="button" aria-label="Foto berikutnya">›</button>
+          </div>
+          <div class="galeri-titik" id="galeri-titik" role="tablist" aria-label="Pilih foto" hidden></div>
+          <p class="galeri-kosong" id="galeri-kosong">Foto akan segera hadir.</p>
+        </section>
+
+        <section class="bagian-hitung" aria-label="Menuju hari bahagia">
+          <p class="label-kecil">Menuju hari bahagia</p>
+          <div class="hitung-mundur" id="hitung-mundur" role="timer" aria-live="polite"></div>
+        </section>
+
+        <section class="bagian-rsvp" aria-label="Konfirmasi kehadiran">
+          <p class="label-kecil">Konfirmasi kehadiran</p>
+          <p class="rsvp-petunjuk">Beri tahu kami kedatangan Anda. Jawaban Anda bisa diperbarui kapan saja.</p>
+
+          <form class="rsvp" id="form-rsvp" novalidate>
+            <label class="rsvp-label" for="rsvp-nama">Nama Anda</label>
+            <input class="rsvp-input" id="rsvp-nama" name="nama" type="text" maxlength="80" autocomplete="name" />
+
+            <fieldset class="rsvp-hadir">
+              <legend class="rsvp-label">Bisa hadir?</legend>
+              <label class="rsvp-pilihan">
+                <input type="radio" name="hadir" value="ya" checked />
+                <span>Hadir</span>
+              </label>
+              <label class="rsvp-pilihan">
+                <input type="radio" name="hadir" value="tidak" />
+                <span>Tidak hadir</span>
+              </label>
+            </fieldset>
+
+            <!-- Jebakan untuk robot; manusia tidak melihatnya. -->
+            <div class="rsvp-jebakan" aria-hidden="true">
+              <label for="rsvp-jebakan">Jangan diisi</label>
+              <input id="rsvp-jebakan" name="jebakan" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button class="tombol-utama" id="tombol-rsvp" type="submit">Kirim konfirmasi</button>
+          </form>
+          <p class="rsvp-pesan" id="rsvp-pesan" role="alert" hidden></p>
+
+          <div class="rsvp-selesai" id="rsvp-selesai" hidden>
+            <p id="rsvp-pesan-selesai"></p>
+            <button class="tombol-kecil" id="tombol-ubah-rsvp" type="button">Ubah jawaban</button>
+          </div>
+
+
+        </section>
+
+
+        <section class="bagian-ucapan" aria-label="Ucapan tamu">
+          <p class="label-kecil">Ucapan</p>
+          <p class="ucapan-petunjuk">Tulis doa dan harapan untuk Rania. Ucapan Anda langsung tampil di bawah.</p>
+
+          <form class="ucapan" id="form-ucapan" novalidate>
+            <label class="rsvp-label" for="ucapan-nama">Nama Anda</label>
+            <input class="rsvp-input" id="ucapan-nama" name="nama" type="text" maxlength="80" autocomplete="name" />
+
+            <label class="rsvp-label" for="ucapan-pesan">Ucapan</label>
+            <textarea class="rsvp-input ucapan-area" id="ucapan-pesan" name="pesan" rows="4" maxlength="500"></textarea>
+            <p class="rsvp-catatan"><span id="ucapan-hitung">0</span>/500 huruf</p>
+
+            <!-- Jebakan untuk robot; manusia tidak melihatnya. -->
+            <div class="rsvp-jebakan" aria-hidden="true">
+              <label for="ucapan-jebakan">Jangan diisi</label>
+              <input id="ucapan-jebakan" name="jebakan" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <button class="tombol-utama" id="tombol-ucapan" type="submit">Kirim ucapan</button>
+          </form>
+          <p class="rsvp-pesan" id="ucapan-galat" role="alert" hidden></p>
+
+          <div class="rsvp-selesai" id="ucapan-selesai" hidden>
+            <p id="ucapan-pesan-selesai"></p>
+            <button class="tombol-kecil" id="tombol-ubah-ucapan" type="button">Ubah ucapan</button>
+          </div>
+
+          <p class="ucapan-kosong" id="ucapan-kosong" hidden>Belum ada ucapan. Jadilah yang pertama menulis.</p>
+          <div class="ucapan-daftar" id="daftar-ucapan" aria-live="polite"></div>
+        </section>
+
+        <footer class="penutup">
+          <p data-isi="penutup"></p>
+        </footer>
+      </main>
+
+      <!-- Musik hanya berbunyi setelah tamu menekan "Buka Undangan". -->
+      <div class="musik-kendali" id="musik-kendali" hidden>
+        <audio id="musik" loop preload="auto"></audio>
+        <button
+          class="tombol-musik"
+          id="tombol-musik"
+          type="button"
+          aria-pressed="false"
+          aria-label="Matikan musik"
+        >
+          <span class="musik-ikon" id="musik-ikon" aria-hidden="true">♪</span>
+          <span class="musik-teks" id="musik-teks">Musik</span>
+        </button>
+      </div>
+
+      <!-- Ilustrasi pengganti bila belum ada foto galeri. -->
+      <template id="tpl-galeri-kosong">
+        <figure class="galeri-butir galeri-ilustrasi">
+          <svg viewBox="0 0 200 200" role="presentation" focusable="false">
+            <defs>
+              <linearGradient id="kristal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="rgba(234,246,255,0.9)" />
+                <stop offset="1" stop-color="rgba(47,127,184,0.35)" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="200" height="200" fill="rgba(11,43,74,0.55)" />
+            <g stroke="url(#kristal)" stroke-width="2" fill="none" opacity="0.9">
+              <path d="M100 34 L142 78 L124 150 L76 150 L58 78 Z" />
+              <path d="M100 34 L100 150" />
+              <path d="M58 78 L142 78" />
+              <path d="M76 150 L58 78 L100 34 L142 78 L124 150" />
+            </g>
+            <g fill="#eaf6ff" opacity="0.55">
+              <circle cx="44" cy="44" r="3" />
+              <circle cx="158" cy="58" r="2.4" />
+              <circle cx="150" cy="164" r="2.8" />
+              <circle cx="52" cy="158" r="2.2" />
+            </g>
+          </svg>
+          <figcaption>Foto akan segera hadir</figcaption>
+        </figure>
+      </template>
+
+      <p class="catatan-luring" id="catatan-luring" hidden>
+        Menampilkan salinan terakhir; sambungan ke server sedang tidak tersedia.
+      </p>
+    </div>
+    <script src="/aset/undangan.js" defer></script>
+  </body>
+</html>

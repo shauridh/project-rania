@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#06172b" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Kelola Undangan Rania</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Bubblegum+Sans&family=Fredoka:wght@400..700&display=swap"
+    />
+    <link rel="stylesheet" href="/kelola/aset/kelola.css" />
+  </head>
+  <body class="halaman-kelola">
+    <main class="kelola">
+      <p class="label-kecil">Undangan Rania</p>
+      <h1 class="kelola-judul">Kelola Undangan</h1>
+
+      <!-- Keadaan awal: memeriksa sesi yang tersimpan -->
+      <p class="kelola-status" id="sedang-memuat">Memeriksa sesi…</p>
+
+      <!-- Tanpa sesi sah: hanya PIN yang bisa menembus -->
+      <section class="kelola-kartu" id="layar-pin" hidden>
+        <h2 class="kelola-sub">Masuk</h2>
+        <p class="kelola-petunjuk">Masukkan PIN 6 angka untuk membuka pengelolaan undangan.</p>
+
+        <form id="form-pin" novalidate>
+          <label class="kelola-label" for="pin">PIN</label>
+          <input
+            class="kelola-input"
+            id="pin"
+            name="pin"
+            type="password"
+            inputmode="numeric"
+            autocomplete="current-password"
+            maxlength="6"
+            placeholder="••••••"
+            required
+          />
+          <button class="tombol-utama" id="tombol-masuk" type="submit">Masuk</button>
+        </form>
+
+        <p class="kelola-pesan" id="pesan-pin" role="alert" hidden></p>
+      </section>
+
+      <!-- Sesudah PIN diterima -->
+      <section class="kelola-isi" id="layar-kelola" hidden>
+        <div class="kelola-bilah">
+          <p class="kelola-petunjuk" id="status-sesi"></p>
+          <button class="tombol-kecil" id="tombol-keluar" type="button">Keluar</button>
+        </div>
+
+        <!-- Rekap: angka yang dipakai memesan kursi dan konsumsi -->
+        <section class="kelola-kartu" aria-labelledby="judul-rekap">
+          <h2 class="kelola-sub" id="judul-rekap">Rekap kehadiran</h2>
+          <p class="kelola-petunjuk">
+            Angka diambil langsung dari RSVP tamu. Tekan “Muat ulang” sesudah ada jawaban baru.
+          </p>
+
+          <div class="rekap-angka" id="rekap-angka" data-siap="0" aria-live="polite">
+            <div class="rekap-kotak">
+              <p class="rekap-nilai" id="rekap-hadir">—</p>
+              <p class="rekap-label">Rombongan hadir</p>
+            </div>
+            <div class="rekap-kotak">
+              <p class="rekap-nilai" id="rekap-tidak-hadir">—</p>
+              <p class="rekap-label">Tidak hadir</p>
+            </div>
+            <div class="rekap-kotak">
+              <p class="rekap-nilai" id="rekap-belum">—</p>
+              <p class="rekap-label">Belum menjawab</p>
+            </div>
+            <div class="rekap-kotak">
+              <p class="rekap-nilai" id="rekap-total-orang">—</p>
+              <p class="rekap-label">Total orang</p>
+            </div>
+          </div>
+
+          <p class="kelola-petunjuk" id="rekap-catatan" hidden></p>
+
+          <div class="rekap-aksi">
+            <button class="tombol-kecil" id="tombol-muat-rekap" type="button">Muat ulang</button>
+            <button class="tombol-kecil" id="tombol-unduh-csv" type="button" disabled>
+              Unduh CSV
+            </button>
+          </div>
+
+          <p class="kelola-pesan" id="rekap-pesan" role="alert" hidden></p>
+          <p class="kelola-petunjuk" id="rekap-kabar" hidden></p>
+
+          <div class="rekap-tabel-wadah">
+            <table class="rekap-tabel" id="rekap-tabel" hidden>
+              <caption class="kelola-petunjuk">Jawaban per nama, terlama lebih dulu.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Nama</th>
+                  <th scope="col">Kehadiran</th>
+                  <th scope="col">Jumlah</th>
+                  <th scope="col">Waktu</th>
+                  <th scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="rekap-baris"></tbody>
+            </table>
+            <p class="kelola-petunjuk" id="rekap-kosong" hidden>Belum ada RSVP yang masuk.</p>
+          </div>
+        </section>
+
+        <!-- Daftar Tamu: nama terdaftar, kode tautan personal, dan Mode Tamu terdaftar -->
+        <section class="kelola-kartu" aria-labelledby="judul-tamu">
+          <h2 class="kelola-sub" id="judul-tamu">Daftar Tamu</h2>
+          <p class="kelola-petunjuk">
+            Tempel banyak nama sekaligus, satu nama per baris. Nama dobel dan baris kosong ditandai
+            sebelum disimpan. Pada Mode Tamu “terbuka”, Daftar Tamu hanya dipakai untuk menghitung
+            “belum menjawab” di Rekap.
+          </p>
+
+          <label class="kelola-label" for="tamu-tempel">Tempel daftar nama</label>
+          <textarea
+            class="kelola-input kelola-input-teks kelola-area"
+            id="tamu-tempel"
+            rows="6"
+            placeholder="Bude Sari&#10;Pak Rt&#10;Keluarga Om Budi"
+          ></textarea>
+
+          <div class="rekap-aksi">
+            <button class="tombol-kecil" id="tombol-periksa-tamu" type="button">Periksa tempelan</button>
+            <button class="tombol-kecil" id="tombol-simpan-tamu" type="button">Simpan ke Daftar Tamu</button>
+          </div>
+
+          <p class="kelola-petunjuk" id="tamu-ringkasan" hidden></p>
+          <p class="kelola-pesan" id="tamu-pesan" role="alert" hidden></p>
+          <p class="kelola-petunjuk" id="tamu-kabar" hidden></p>
+
+          <div class="rekap-tabel-wadah" id="tamu-pratinjau-wadah" hidden>
+            <table class="rekap-tabel" id="tamu-pratinjau">
+              <caption class="kelola-petunjuk">Pemeriksaan tempelan.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Baris</th>
+                  <th scope="col">Nama</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="tamu-pratinjau-baris"></tbody>
+            </table>
+          </div>
+
+          <form class="tamu-tambah" id="form-tamu-tambah" novalidate>
+            <label class="kelola-label" for="tamu-nama-baru">Tambah satu tamu</label>
+            <div class="kelola-baris">
+              <div>
+                <input
+                  class="kelola-input kelola-input-teks"
+                  id="tamu-nama-baru"
+                  type="text"
+                  maxlength="80"
+                  placeholder="Nama tamu"
+                />
+              </div>
+              <button class="tombol-kecil" id="tombol-tambah-tamu" type="submit">Tambah</button>
+            </div>
+          </form>
+
+          <div class="kelola-bilah tamu-bilah">
+            <p class="kelola-petunjuk" id="tamu-jumlah">Belum ada tamu terdaftar.</p>
+            <button class="tombol-kecil" id="tombol-salin-semua" type="button">Salin semua tautan</button>
+          </div>
+
+          <p class="kelola-petunjuk" id="tamu-kosong" hidden>Belum ada tamu. Tempel daftar nama di atas.</p>
+
+          <div class="rekap-tabel-wadah">
+            <table class="rekap-tabel" id="tamu-tabel" hidden>
+              <thead>
+                <tr>
+                  <th scope="col">Nama</th>
+                  <th scope="col">Tautan personal</th>
+                  <th scope="col"><span class="kelola-opsional">Aksi</span></th>
+                </tr>
+              </thead>
+              <tbody id="tamu-baris"></tbody>
+            </table>
+          </div>
+
+          <p class="kelola-petunjuk" id="tamu-catatan-personal" hidden>
+            Tautan personal dimatikan. Nyalakan “Tautan personal per tamu” di Konten undangan agar
+            tautan di atas dipakai saat tamu membukanya.
+          </p>
+        </section>
+
+        <!-- Pratinjau: yang tampil di undangan tamu, diperbarui saat mengetik -->
+        <section class="pratinjau" aria-live="polite" aria-label="Pratinjau undangan">
+          <p class="label-kecil">Pratinjau</p>
+          <p class="pratinjau-sapaan" id="pratinjau-sapaan"></p>
+          <p class="pratinjau-nama" id="pratinjau-nama"></p>
+          <p class="pratinjau-usia" id="pratinjau-usia"></p>
+          <p class="pratinjau-nama-lengkap" id="pratinjau-nama-lengkap"></p>
+          <div class="pratinjau-latar" id="pratinjau-latar" data-tema="malam" aria-hidden="true">
+            <span class="pratinjau-latar-foto" id="pratinjau-latar-foto"></span>
+            <p class="pratinjau-latar-teks">Contoh teks di atas foto latar</p>
+          </div>
+          <div class="pratinjau-kartu">
+            <p class="pratinjau-hari" id="pratinjau-hari"></p>
+            <p class="pratinjau-jam" id="pratinjau-jam"></p>
+            <p class="pratinjau-tempat" id="pratinjau-tempat"></p>
+            <p class="pratinjau-alamat" id="pratinjau-alamat"></p>
+          </div>
+          <p class="pratinjau-penutup" id="pratinjau-penutup"></p>
+        </section>
+
+        <!-- Formulir konten -->
+        <section class="kelola-kartu">
+          <h2 class="kelola-sub">Konten undangan</h2>
+          <p class="kelola-petunjuk">Perubahan langsung terlihat di undangan setelah disimpan.</p>
+
+          <form id="form-konten" novalidate>
+            <fieldset class="kelola-kelompok">
+              <legend class="kelola-legend">Anak yang berulang tahun</legend>
+
+              <label class="kelola-label" for="namaPanggilan">Nama panggilan</label>
+              <input class="kelola-input kelola-input-teks" id="namaPanggilan" name="namaPanggilan" type="text" maxlength="40" />
+              <p class="kelola-galat" data-galat="namaPanggilan" hidden></p>
+
+              <label class="kelola-label" for="namaLengkap">Nama lengkap</label>
+              <input class="kelola-input kelola-input-teks" id="namaLengkap" name="namaLengkap" type="text" maxlength="80" />
+              <p class="kelola-galat" data-galat="namaLengkap" hidden></p>
+
+              <label class="kelola-label" for="usia">Usia yang dirayakan</label>
+              <input class="kelola-input kelola-input-teks" id="usia" name="usia" type="number" min="1" max="120" inputmode="numeric" />
+              <p class="kelola-galat" data-galat="usia" hidden></p>
+            </fieldset>
+
+            <fieldset class="kelola-kelompok">
+              <legend class="kelola-legend">Waktu dan tempat</legend>
+
+              <label class="kelola-label" for="tanggal">Tanggal acara</label>
+              <input class="kelola-input kelola-input-teks" id="tanggal" name="tanggal" type="date" />
+              <p class="kelola-galat" data-galat="tanggal" hidden></p>
+
+              <div class="kelola-baris">
+                <div>
+                  <label class="kelola-label" for="jamMulai">Jam mulai</label>
+                  <input class="kelola-input kelola-input-teks" id="jamMulai" name="jamMulai" type="time" />
+                  <p class="kelola-galat" data-galat="jamMulai" hidden></p>
+                </div>
+                <div>
+                  <label class="kelola-label" for="jamSelesai">Jam selesai</label>
+                  <input class="kelola-input kelola-input-teks" id="jamSelesai" name="jamSelesai" type="time" />
+                  <p class="kelola-galat" data-galat="jamSelesai" hidden></p>
+                </div>
+              </div>
+
+              <label class="kelola-label" for="tempatNama">Nama tempat</label>
+              <input class="kelola-input kelola-input-teks" id="tempatNama" name="tempatNama" type="text" maxlength="80" />
+              <p class="kelola-galat" data-galat="tempatNama" hidden></p>
+
+              <label class="kelola-label" for="tempatAlamat">Alamat lengkap</label>
+              <textarea class="kelola-input kelola-input-teks kelola-area" id="tempatAlamat" name="tempatAlamat" rows="3"></textarea>
+              <p class="kelola-galat" data-galat="tempatAlamat" hidden></p>
+              <p class="kelola-petunjuk">Peta dibuat otomatis dari alamat ini.</p>
+            </fieldset>
+
+            <fieldset class="kelola-kelompok">
+              <legend class="kelola-legend">Kata-kata undangan</legend>
+
+              <label class="kelola-label" for="sapaan">Sapaan pembuka</label>
+              <input class="kelola-input kelola-input-teks" id="sapaan" name="sapaan" type="text" maxlength="160" />
+
+              <label class="kelola-label" for="pengantar">Kalimat pengantar</label>
+              <input class="kelola-input kelola-input-teks" id="pengantar" name="pengantar" type="text" maxlength="160" />
+
+              <label class="kelola-label" for="penutup">Penutup</label>
+              <textarea class="kelola-input kelola-input-teks kelola-area" id="penutup" name="penutup" rows="3"></textarea>
+            </fieldset>
+
+            <fieldset class="kelola-kelompok">
+              <legend class="kelola-legend">Tautan dan tamu</legend>
+
+              <label class="kelola-label" for="instagramLive">Tautan Instagram Live <span class="kelola-opsional">(opsional)</span></label>
+              <input class="kelola-input kelola-input-teks" id="instagramLive" name="instagramLive" type="url" placeholder="https://instagram.com/…" />
+              <p class="kelola-galat" data-galat="instagramLive" hidden></p>
+
+              <label class="kelola-label" for="batasRombongan">Batas Rombongan per tamu</label>
+              <input class="kelola-input kelola-input-teks" id="batasRombongan" name="batasRombongan" type="number" min="1" max="20" inputmode="numeric" />
+              <p class="kelola-galat" data-galat="batasRombongan" hidden></p>
+
+              <label class="kelola-label" for="modeTamu">Mode Tamu</label>
+              <select class="kelola-input kelola-input-teks" id="modeTamu" name="modeTamu">
+                <option value="terbuka">Terbuka — siapa pun yang punya tautan boleh mengisi</option>
+                <option value="terdaftar">Terdaftar — hanya Daftar Tamu yang boleh mengisi</option>
+              </select>
+
+              <label class="kelola-centang">
+                <input type="checkbox" id="tautanPersonalAktif" name="tautanPersonalAktif" />
+                <span>Tautan personal per tamu</span>
+              </label>
+
+              <label class="kelola-centang">
+                <input type="checkbox" id="musikAktif" name="musikAktif" />
+                <span>Musik latar</span>
+              </label>
+            </fieldset>
+
+            <fieldset class="kelola-kelompok">
+              <legend class="kelola-legend">Tampilan</legend>
+
+              <label class="kelola-label" for="tema">Palet warna</label>
+              <select class="kelola-input kelola-input-teks" id="tema" name="tema">
+                <option value="malam">Malam — midnight blue</option>
+                <option value="terang">Terang — biru muda</option>
+                <option value="beku">Beku — salju Frozen</option>
+                <option value="pink">Pink — bunga sakura</option>
+                <option value="ungu">Ungu — lavender magis</option>
+                <option value="emas">Emas — keemasan hangat</option>
+              </select>
+              <p class="kelola-catatan">Berlaku untuk seluruh halaman undangan tamu.</p>
+
+              <label class="kelola-label" for="aksen">Warna aksen bebas <span class="kelola-opsional">(opsional)</span></label>
+              <div class="kelola-warna">
+                <input class="kelola-input-warna" id="aksen" name="aksen" type="color" value="#7fe3f0" />
+                <input class="kelola-input kelola-input-teks kelola-input-hex" id="aksenTeks" name="aksenTeks" type="text" maxlength="7" placeholder="#7fe3f0" autocomplete="off" />
+                <button class="tombol-kecil" id="aksenHapus" type="button">Pakai bawaan palet</button>
+              </div>
+              <p class="kelola-galat" data-galat="aksen" hidden></p>
+              <p class="kelola-catatan">Menimpa warna aksen palet (teks aksen, garis, dan tombol utama). Kosongkan untuk kembali ke bawaan palet.</p>
+
+              <label class="kelola-label" for="font">Font undangan</label>
+              <select class="kelola-input kelola-input-teks" id="font" name="font">
+                <option value="bawaan">Bawaan — serif elegan</option>
+                <option value="frozen">Frozen — Ice Kingdom (judul saja)</option>
+                <option value="baloo">Baloo 2 — huruf bulat ceria (semua teks)</option>
+                <option value="fredoka">Fredoka — huruf tegas lembut (semua teks)</option>
+                <option value="bubblegum">Bubblegum Sans — huruf gelembung (semua teks)</option>
+              </select>
+              <p class="kelola-catatan">Berlaku untuk seluruh teks undangan, kecuali pilihan Frozen yang hanya mengubah judul.</p>
+
+              <label class="kelola-label" for="opasitasLatar">
+                Kepekatan foto latar <span class="kelola-opsional" id="opasitas-nilai">50%</span>
+              </label>
+              <input
+                class="kelola-input kelola-jangkauan"
+                id="opasitasLatar"
+                name="opasitasLatar"
+                type="range"
+                min="0.05"
+                max="1"
+                step="0.05"
+                value="0.5"
+              />
+              <p class="kelola-catatan">Semakin kecil, semakin samar foto latar dari Tuan Rumah.</p>
+            </fieldset>
+
+            <p class="kelola-pesan" id="pesan-konten" role="alert" hidden></p>
+
+            <button class="tombol-utama" id="tombol-simpan" type="submit">Simpan perubahan</button>
+            <a class="kelola-tautan" href="/" target="_blank" rel="noopener">Lihat undangan tamu →</a>
+          </form>
+        </section>
+
+        <section class="kelola-kartu">
+          <h2 class="kelola-sub">Foto dan musik</h2>
+          <p class="kelola-petunjuk">
+            Pilih slot, lalu unggah berkasnya. Foto paling besar 10 MB (JPG, PNG, WEBP, GIF); musik MP3,
+            M4A, OGG, atau WAV. Unggahan langsung ke penyimpanan, jadi foto besar tidak membuat halaman
+            ini tersendat.
+          </p>
+
+          <form id="form-media" novalidate>
+            <label class="kelola-label" for="media-slot">Slot</label>
+            <select class="kelola-input kelola-input-teks" id="media-slot">
+              <option value="galeri">Galeri — boleh banyak foto</option>
+              <option value="hero">Foto utama (hero)</option>
+              <option value="latar">Latar belakang</option>
+              <option value="musik">Musik</option>
+            </select>
+
+            <label class="kelola-label" for="media-berkas">Berkas</label>
+            <input
+              class="kelola-input kelola-input-teks"
+              id="media-berkas"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif,audio/mpeg,audio/mp4,audio/ogg,audio/wav"
+            />
+
+            <button class="tombol-utama" id="tombol-unggah" type="submit">Unggah</button>
+            <p class="kelola-pesan" id="media-pesan" role="alert" hidden></p>
+            <p class="kelola-petunjuk" id="media-kabar" hidden></p>
+          </form>
+
+          <p class="kelola-petunjuk" id="media-kosong" hidden>
+            Belum ada media. Unggah foto pertama untuk mengisi galeri.
+          </p>
+          <div class="media-daftar" id="media-daftar"></div>
+        </section>
+
+        <section class="kelola-kartu">
+          <h2 class="kelola-sub">Ganti PIN</h2>
+          <p class="kelola-petunjuk">
+            Hindari angka kembar atau berurutan. Setelah PIN diganti, semua sesi berakhir dan Anda
+            masuk lagi dengan PIN baru.
+          </p>
+
+          <form id="form-ganti-pin" novalidate>
+            <label class="kelola-label" for="pin-baru">PIN baru</label>
+            <input
+              class="kelola-input"
+              id="pin-baru"
+              name="pin-baru"
+              type="password"
+              inputmode="numeric"
+              autocomplete="new-password"
+              maxlength="6"
+              placeholder="••••••"
+              required
+            />
+
+            <label class="kelola-label" for="pin-ulangi">Ulangi PIN baru</label>
+            <input
+              class="kelola-input"
+              id="pin-ulangi"
+              name="pin-ulangi"
+              type="password"
+              inputmode="numeric"
+              autocomplete="new-password"
+              maxlength="6"
+              placeholder="••••••"
+              required
+            />
+
+            <button class="tombol-utama" id="tombol-ganti" type="submit">Simpan PIN baru</button>
+          </form>
+
+          <p class="kelola-pesan" id="pesan-ganti" role="alert" hidden></p>
+        </section>
+      </section>
+    </main>
+
+    <script src="/kelola/aset/kelola.js" defer></script>
+  </body>
+</html>
