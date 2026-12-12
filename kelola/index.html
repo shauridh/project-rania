@@ -280,9 +280,15 @@
             <fieldset class="kelola-kelompok">
               <legend class="kelola-legend">Tautan dan tamu</legend>
 
-              <label class="kelola-label" for="instagramLive">Tautan Instagram Live <span class="kelola-opsional">(opsional)</span></label>
-              <input class="kelola-input kelola-input-teks" id="instagramLive" name="instagramLive" type="url" placeholder="https://instagram.com/…" />
-              <p class="kelola-galat" data-galat="instagramLive" hidden></p>
+              <label class="kelola-label" for="instagramProfil">Handle Instagram <span class="kelola-opsional">(opsional)</span></label>
+              <input class="kelola-input kelola-input-teks" id="instagramProfil" name="instagramProfil" type="text" placeholder="raniasyafazea" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="30" />
+              <p class="kelola-galat" data-galat="instagramProfil" hidden></p>
+              <p class="kelola-petunjuk">Tampil sebagai kartu “Follow IG” (foto profil + tombol Ikuti) yang menautkan ke profil ini. Kosongkan untuk menyembunyikan.</p>
+
+              <label class="kelola-label" for="instagramAvatar">URL foto profil <span class="kelola-opsional">(opsional)</span></label>
+              <input class="kelola-input kelola-input-teks" id="instagramAvatar" name="instagramAvatar" type="url" placeholder="https://…" autocapitalize="off" autocomplete="off" spellcheck="false" />
+              <p class="kelola-galat" data-galat="instagramAvatar" hidden></p>
+              <p class="kelola-petunjuk">Kosongkan untuk memakai inisial nama pada lingkaran gradien.</p>
 
               <label class="kelola-label" for="batasRombongan">Batas Rombongan per tamu</label>
               <input class="kelola-input kelola-input-teks" id="batasRombongan" name="batasRombongan" type="number" min="1" max="20" inputmode="numeric" />
@@ -328,6 +334,23 @@
               <p class="kelola-galat" data-galat="aksen" hidden></p>
               <p class="kelola-catatan">Menimpa warna aksen palet (teks aksen, garis, dan tombol utama). Kosongkan untuk kembali ke bawaan palet.</p>
 
+              <label class="kelola-label" for="kontrasTeks">Kontras teks di atas foto</label>
+              <select class="kelola-input kelola-input-teks" id="kontrasTeks" name="kontrasTeks">
+                <option value="otomatis">Otomatis — ukur kecerahan foto</option>
+                <option value="terang">Teks gelap (halo putih) — cocok untuk foto terang</option>
+                <option value="gelap">Teks terang (halo gelap) — cocok untuk foto gelap</option>
+              </select>
+              <p class="kelola-catatan">Untuk teks di luar kartu: sapaan, nama, tanggal, penutup, hitungan mundur.</p>
+
+              <label class="kelola-label" for="warnaTeks">Warna teks bebas <span class="kelola-opsional">(opsional)</span></label>
+              <div class="kelola-warna">
+                <input class="kelola-input-warna" id="warnaTeksBox" type="color" value="#071f36" />
+                <input class="kelola-input kelola-input-teks kelola-input-hex" id="warnaTeks" name="warnaTeks" type="text" maxlength="7" placeholder="#f4fbff" autocomplete="off" />
+                <button class="tombol-kecil" id="warnaTeksHapus" type="button">Pakai bawaan</button>
+              </div>
+              <p class="kelola-galat" data-galat="warnaTeks" hidden></p>
+              <p class="kelola-catatan">Menimpa warna teks di atas foto saja. Halo menyesuaikan kecerahan warna. Kosongkan untuk kembali ke kontras terpilih.</p>
+
               <label class="kelola-label" for="font">Font undangan</label>
               <select class="kelola-input kelola-input-teks" id="font" name="font">
                 <option value="bawaan">Bawaan — serif elegan</option>
@@ -352,6 +375,34 @@
                 value="0.5"
               />
               <p class="kelola-catatan">Semakin kecil, semakin samar foto latar dari Tuan Rumah.</p>
+
+              <label class="kelola-label" for="saljuJumlah">Kepadatan salju <span class="kelola-opsional" id="salju-nilai">50%</span></label>
+              <input
+                class="kelola-input kelola-jangkauan"
+                id="saljuJumlah"
+                name="saljuJumlah"
+                type="range"
+                min="10"
+                max="100"
+                step="5"
+                value="50"
+              />
+              <p class="kelola-catatan">Semakin besar, semakin banyak butiran salju yang turun.</p>
+
+              <label class="kelola-label" for="saljuKecepatan">Kecepatan salju</label>
+              <select class="kelola-input kelola-input-teks" id="saljuKecepatan" name="saljuKecepatan">
+                <option value="lambat">Lambat</option>
+                <option value="sedang">Sedang</option>
+                <option value="cepat">Cepat</option>
+              </select>
+
+              <label class="kelola-label" for="saljuUkuran">Ukuran butiran salju</label>
+              <select class="kelola-input kelola-input-teks" id="saljuUkuran" name="saljuUkuran">
+                <option value="kecil">Kecil</option>
+                <option value="sedang">Sedang</option>
+                <option value="besar">Besar</option>
+              </select>
+              <p class="kelola-catatan">Catatan: perangkat dengan setelan aksesibilitas “kurangi animasi/hapus animasi” tetap menampilkan salju sebagai butiran diam (hormati preferensi OS).</p>
             </fieldset>
 
             <p class="kelola-pesan" id="pesan-konten" role="alert" hidden></p>
